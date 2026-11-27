@@ -16,3 +16,7 @@ desktop.ini
 *.docx#
 ~$*
 submission/
+
+# coursework report: submitted via intranet only, never published
+report/*.docx
+report/*.pdf
