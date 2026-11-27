@@ -78,7 +78,7 @@ if st.button("Train", type="primary"):
     fig.add_hline(y=val[TARGET].mean(), line_dash="dash", annotation_text="random")
     fig.update_layout(title="Precision–Recall curve (validation)", xaxis_title="recall", yaxis_title="precision",
                       height=420)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     hist = st.session_state.setdefault("runs", [])
     hist.append({"algorithm": algo, **{k.replace("clf__", ""): v for k, v in params.items()},
                  "dropped": ", ".join(drop) or "-", "PR-AUC": m["PR-AUC"], "ROC-AUC": m["ROC-AUC"], "F1": m["F1"],
@@ -86,4 +86,4 @@ if st.button("Train", type="primary"):
 
 if st.session_state.get("runs"):
     st.subheader("Your runs this session")
-    st.dataframe(pd.DataFrame(st.session_state["runs"]).round(4), use_container_width=True)
+    st.dataframe(pd.DataFrame(st.session_state["runs"]).round(4), width="stretch")

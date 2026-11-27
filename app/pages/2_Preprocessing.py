@@ -23,7 +23,7 @@ steps = pd.DataFrame([
     ("Missing / non-US state → 'Other'", log["missing_state"], "territories & military codes grouped"),
     ("Rows used for modelling", log["rows_out"], ""),
 ], columns=["step", "rows", "rationale"])
-st.dataframe(steps, use_container_width=True, hide_index=True)
+st.dataframe(steps, width="stretch", hide_index=True)
 
 st.info("**Leakage control:** `Company public response`, `Timely response?` and the response itself are written "
         "*after* the company answers, so they are excluded from the features.")
@@ -60,7 +60,7 @@ cum = (counts.cumsum() / counts.sum()).reset_index(drop=True)
 fig = px.line(x=cum.index + 1, y=cum.values * 100, labels={"x": "number of companies kept", "y": "% complaints covered"},
               title="Coverage vs number of named companies (diminishing returns)")
 fig.add_vline(x=top_n, line_dash="dash")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.subheader("5 · Try it: scaling")
 col = st.selectbox("Numeric feature", ["days_to_send", "company_day_log_volume", "unemployment_rate",
@@ -75,7 +75,7 @@ elif how == "log1p":
     x = x.clip(lower=0).pipe(lambda s: s.apply(lambda v: __import__("math").log1p(v)))
 fig = px.histogram(x, nbins=50, title=f"{col} after: {how}")
 fig.update_layout(showlegend=False)
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 st.caption("The final pipeline standardises numerics for Logistic Regression only; tree models are "
            "scale-invariant so they receive unscaled values.")
 
@@ -83,7 +83,7 @@ st.subheader("6 · Chronological split")
 split = df.assign(split=df["date_received"].dt.month.map(split_label))
 s = split.groupby("split").agg(complaints=(TARGET, "size"), relief_rate=(TARGET, "mean")).reindex(
     ["train", "validation", "test"])
-st.dataframe(s.style.format({"relief_rate": "{:.2%}", "complaints": "{:,}"}), use_container_width=True)
+st.dataframe(s.style.format({"relief_rate": "{:.2%}", "complaints": "{:,}"}), width="stretch")
 st.caption("Train Jan–Aug · Validation Sep–Oct (threshold & model choice) · Test Nov–Dec (final evaluation). "
            "Time-based so that the model is always evaluated on complaints from the future.")
 

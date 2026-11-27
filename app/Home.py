@@ -42,20 +42,20 @@ with left:
     fig = px.bar(g, x="relief %", y="product", orientation="h", title="Relief rate by product",
                  color="relief %", color_continuous_scale="Blues")
     fig.update_layout(coloraxis_showscale=False, yaxis_title=None, height=360)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 with right:
     m = df.set_index("date_received").resample("MS")[TARGET].agg(["size", "mean"]).reset_index()
     m["relief %"] = m["mean"] * 100
     fig = px.line(m, x="date_received", y="relief %", markers=True, title="Relief rate by month (sample)")
     fig.update_layout(height=360, xaxis_title=None)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 st.subheader("Model comparison on the held-out test set (Nov–Dec 2025)")
 import pandas as pd  # noqa: E402
 
 table = pd.DataFrame(metrics["test"]).T[["PR-AUC", "ROC-AUC", "Precision", "Recall (TPR)", "TNR", "F1",
                                          "Top-10% capture"]]
-st.dataframe(table.style.format("{:.3f}").highlight_max(axis=0, color="#d6eaf8"), use_container_width=True)
+st.dataframe(table.style.format("{:.3f}").highlight_max(axis=0, color="#d6eaf8"), width="stretch")
 st.caption("PR-AUC is the primary metric: with only ~7–10% positives it measures how well the model ranks "
            "relief cases above the rest. Top-10% capture = share of all relief cases found by reviewing the "
            "10% highest-scored complaints.")

@@ -20,13 +20,13 @@ table = pd.DataFrame(metrics[which]).T
 show = [c for c in ["PR-AUC", "ROC-AUC", "Precision", "Recall (TPR)", "TNR", "F1", "Balanced acc.",
                     "Top-10% capture", "Threshold"] if c in table]
 st.dataframe(table[show].style.format("{:.3f}").highlight_max(axis=0, subset=show[:-1], color="#d6eaf8"),
-             use_container_width=True)
+             width="stretch")
 
 metric = st.selectbox("Compare models on", show[:-1])
 fig = px.bar(table.drop(index="Baseline (majority)", errors="ignore").reset_index(), x="index", y=metric,
              text_auto=".3f", title=f"{metric} by model ({which})")
 fig.update_layout(xaxis_title=None)
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.divider()
 st.subheader(f"Choose the operating threshold — {best}")
@@ -47,7 +47,7 @@ with left:
     cm = pd.DataFrame([[tn, fp], [fn, tp]], index=["actual: no relief", "actual: relief"],
                       columns=["pred: no relief", "pred: relief"])
     st.plotly_chart(px.imshow(cm, text_auto=",", color_continuous_scale="Blues", title="Confusion matrix (test)"),
-                    use_container_width=True)
+                    width="stretch")
 with right:
     p, r, t = precision_recall_curve(y, s)
     fig = go.Figure()
@@ -55,7 +55,7 @@ with right:
     fig.add_scatter(x=t, y=r[:-1], name="recall")
     fig.add_vline(x=thr, line_dash="dash")
     fig.update_layout(title="Precision / recall vs threshold", xaxis_title="threshold", height=420)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 left, right = st.columns(2)
 with left:
@@ -63,7 +63,7 @@ with left:
     fig = px.area(x=fpr, y=tpr, labels={"x": "false positive rate", "y": "true positive rate"},
                   title="ROC curve (test)")
     fig.add_shape(type="line", x0=0, y0=0, x1=1, y1=1, line_dash="dash")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 with right:
     order = np.argsort(-s)
     gains = np.cumsum(y[order]) / y.sum()
@@ -72,7 +72,7 @@ with right:
     fig = px.line(x=frac[idx] * 100, y=gains[idx] * 100, labels={"x": "% complaints reviewed", "y": "% relief found"},
                   title="Cumulative gains (test)")
     fig.add_shape(type="line", x0=0, y0=0, x1=100, y1=100, line_dash="dash")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 st.subheader("Performance within each product")
 rows = []
@@ -83,7 +83,7 @@ for prod, g in scores.groupby("product"):
         rows.append({"product": prod, "complaints": len(g), "relief rate": g[TARGET].mean(),
                      "ROC-AUC": roc_auc_score(g[TARGET], g["score"]), "PR-AUC": average_precision_score(g[TARGET], g["score"])})
 st.dataframe(pd.DataFrame(rows).style.format({"relief rate": "{:.2%}", "ROC-AUC": "{:.3f}", "PR-AUC": "{:.3f}",
-                                              "complaints": "{:,}"}), use_container_width=True, hide_index=True)
+                                              "complaints": "{:,}"}), width="stretch", hide_index=True)
 
 st.subheader("Interpretation (from the notebook)")
 c1, c2 = st.columns(2)

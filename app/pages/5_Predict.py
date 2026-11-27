@@ -72,13 +72,13 @@ with tab_one:
                                             "threshold": {"line": {"color": "red", "width": 3}, "value": threshold * 100},
                                             "bar": {"color": "#c0392b" if flagged else "#2e86c1"}}))
         fig.update_layout(height=280, margin=dict(t=30, b=0))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     with g2:
         st.metric("Decision", "Likely monetary relief → prioritise" if flagged else "Unlikely monetary relief")
         st.caption(f"Model: {model_name}. Red line = threshold {threshold:.2f} chosen on the validation set. "
                    "Scores rank complaints; because of class-weighting they are not calibrated probabilities.")
         with st.expander("Feature vector sent to the model"):
-            st.dataframe(row[FEATURES].T.rename(columns={0: "value"}), use_container_width=True)
+            st.dataframe(row[FEATURES].T.rename(columns={0: "value"}).astype(str), width="stretch")
 
 with tab_batch:
     st.write("Upload a CSV with the model feature columns (for example the file downloaded from *Data Explorer*).")
@@ -94,5 +94,5 @@ with tab_batch:
             batch["score"] = model.predict_proba(batch[FEATURES])[:, 1]
             batch["flag"] = batch["score"] >= threshold
             st.write(f"{batch['flag'].mean():.1%} of rows flagged for review.")
-            st.dataframe(batch.sort_values("score", ascending=False).head(200), use_container_width=True)
+            st.dataframe(batch.sort_values("score", ascending=False).head(200), width="stretch")
             st.download_button("Download scored CSV", batch.to_csv(index=False).encode(), "scored.csv")
