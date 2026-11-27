@@ -89,7 +89,21 @@ docker run -p 8501:8501 cfpb-relief          # http://localhost:8501
   XGBoost; `RandomizedSearchCV` with 3-fold stratified CV optimising PR-AUC; thresholds chosen on validation.
 * **Metrics:** PR-AUC (primary), ROC-AUC, precision, recall/TPR, TNR, F1, balanced accuracy, top-10 % capture.
 
-Results are in `models/metrics.json`, in the notebook and on the app's *Evaluation* page.
+## Results (test set, Nov–Dec 2025, 45,284 complaints)
+
+| Model | PR-AUC | ROC-AUC | Precision | Recall | F1 | Top-10% capture |
+|---|---|---|---|---|---|---|
+| Baseline (majority) | 0.101 | 0.500 | – | 0.000 | – | 0.097 |
+| Logistic Regression | 0.318 | 0.816 | 0.329 | 0.447 | 0.379 | 0.357 |
+| Logistic Regression + SMOTE | 0.321 | 0.817 | 0.329 | 0.464 | 0.385 | 0.358 |
+| Random Forest | 0.336 | 0.826 | 0.327 | 0.511 | 0.399 | 0.372 |
+| **XGBoost (selected)** | **0.340** | **0.831** | 0.307 | **0.574** | **0.400** | **0.373** |
+
+XGBoost was selected on validation PR-AUC. Reviewing the 10 % highest-scored complaints finds 37 % of all
+monetary-relief cases (30 % → 74 %). The joined FRED economic features did not improve the model (ablation).
+Full results are in `models/metrics.json`, in the notebook and on the app's *Evaluation* page.
+
+The coursework report is built with `python scripts/build_report.py` (then `scripts/update_toc.ps1` in Word).
 
 ## Licence
 
