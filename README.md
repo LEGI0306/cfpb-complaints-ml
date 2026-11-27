@@ -6,7 +6,7 @@ An end-to-end machine-learning project that predicts, at the moment a complaint 
 financial company will close a consumer complaint **with monetary relief** (i.e. pay the consumer). It contains a
 reproducible Jupyter notebook, a multi-page Streamlit dashboard, and the code to download and rebuild the data.
 
-**Live app:** _add the Streamlit Community Cloud link here after deployment_
+**Live app:** https://cfpb-relief-predictor.streamlit.app  ·  **Repository:** https://github.com/LEGI0306/cfpb-complaints-ml
 
 ## Data
 

@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "report" / "figures"
 OUT = ROOT / "report" / "MLDA.CW1.18223_Report.docx"
 STUDENT_ID = "00018223"
-APP_URL = "<Streamlit Community Cloud link – add after deployment>"
-REPO_URL = "<GitHub repository link – add after pushing>"
+APP_URL = "https://cfpb-relief-predictor.streamlit.app"
+REPO_URL = "https://github.com/LEGI0306/cfpb-complaints-ml"
 
 M = json.loads((ROOT / "models" / "metrics.json").read_text())
 TEST, VAL, BEST = M["test"], M["validation"], M["best"]
@@ -205,7 +205,8 @@ for text, size, bold in [
     ("Marker: Ruslan Isaev", 13, False),
     ("Submission deadline: 4 December 2026", 12, False),
     ("", 12, False),
-    ("Word count (excluding cover, contents, tables, captions and references): see Word status bar", 10, False),
+    ("Live application: https://cfpb-relief-predictor.streamlit.app", 11, False),
+    ("Repository: https://github.com/LEGI0306/cfpb-complaints-ml", 11, False),
 ]:
     para = doc.add_paragraph()
     para.alignment = WD_ALIGN_PARAGRAPH.CENTER
