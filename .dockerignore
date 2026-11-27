@@ -1,0 +1,6 @@
+.venv
+.git
+data/raw/complaints.csv.zip
+submission
+__pycache__
+.ipynb_checkpoints
