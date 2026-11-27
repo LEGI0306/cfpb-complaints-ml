@@ -1,0 +1,176 @@
+{
+  "validation": {
+    "Baseline (majority)": {
+      "PR-AUC": 0.0861,
+      "ROC-AUC": 0.5,
+      "Precision": 0.0,
+      "Recall (TPR)": 0.0,
+      "TNR": 1.0,
+      "F1": 0.0,
+      "Balanced acc.": 0.5,
+      "Threshold": 0.5,
+      "TP": 0.0,
+      "FP": 0.0,
+      "FN": 3829.0,
+      "TN": 40626.0
+    },
+    "Logistic Regression": {
+      "PR-AUC": 0.3453,
+      "ROC-AUC": 0.8503,
+      "Precision": 0.3401,
+      "Recall (TPR)": 0.4847,
+      "TNR": 0.9113,
+      "F1": 0.3997,
+      "Balanced acc.": 0.698,
+      "Threshold": 0.8093,
+      "TP": 1856.0,
+      "FP": 3602.0,
+      "FN": 1973.0,
+      "TN": 37024.0
+    },
+    "Logistic Regression + SMOTE": {
+      "PR-AUC": 0.3446,
+      "ROC-AUC": 0.8504,
+      "Precision": 0.3369,
+      "Recall (TPR)": 0.4889,
+      "TNR": 0.9093,
+      "F1": 0.3989,
+      "Balanced acc.": 0.6991,
+      "Threshold": 0.8132,
+      "TP": 1872.0,
+      "FP": 3684.0,
+      "FN": 1957.0,
+      "TN": 36942.0
+    },
+    "Random Forest": {
+      "PR-AUC": 0.3566,
+      "ROC-AUC": 0.8575,
+      "Precision": 0.341,
+      "Recall (TPR)": 0.5362,
+      "TNR": 0.9023,
+      "F1": 0.4169,
+      "Balanced acc.": 0.7192,
+      "Threshold": 0.7182,
+      "TP": 2053.0,
+      "FP": 3968.0,
+      "FN": 1776.0,
+      "TN": 36658.0
+    },
+    "XGBoost": {
+      "PR-AUC": 0.364,
+      "ROC-AUC": 0.8626,
+      "Precision": 0.3221,
+      "Recall (TPR)": 0.6041,
+      "TNR": 0.8802,
+      "F1": 0.4201,
+      "Balanced acc.": 0.7421,
+      "Threshold": 0.7426,
+      "TP": 2313.0,
+      "FP": 4869.0,
+      "FN": 1516.0,
+      "TN": 35757.0
+    }
+  },
+  "test": {
+    "Baseline (majority)": {
+      "PR-AUC": 0.1008,
+      "ROC-AUC": 0.5,
+      "Precision": 0.0,
+      "Recall (TPR)": 0.0,
+      "TNR": 1.0,
+      "F1": 0.0,
+      "Balanced acc.": 0.5,
+      "Threshold": 0.5,
+      "TP": 0.0,
+      "FP": 0.0,
+      "FN": 4564.0,
+      "TN": 40720.0,
+      "Top-10% capture": 0.0966
+    },
+    "Logistic Regression": {
+      "PR-AUC": 0.3183,
+      "ROC-AUC": 0.8161,
+      "Precision": 0.3288,
+      "Recall (TPR)": 0.447,
+      "TNR": 0.8977,
+      "F1": 0.3789,
+      "Balanced acc.": 0.6723,
+      "Threshold": 0.8093,
+      "TP": 2040.0,
+      "FP": 4165.0,
+      "FN": 2524.0,
+      "TN": 36555.0,
+      "Top-10% capture": 0.3567
+    },
+    "Logistic Regression + SMOTE": {
+      "PR-AUC": 0.3208,
+      "ROC-AUC": 0.8168,
+      "Precision": 0.3286,
+      "Recall (TPR)": 0.4636,
+      "TNR": 0.8938,
+      "F1": 0.3846,
+      "Balanced acc.": 0.6787,
+      "Threshold": 0.8132,
+      "TP": 2116.0,
+      "FP": 4323.0,
+      "FN": 2448.0,
+      "TN": 36397.0,
+      "Top-10% capture": 0.358
+    },
+    "Random Forest": {
+      "PR-AUC": 0.3362,
+      "ROC-AUC": 0.8263,
+      "Precision": 0.327,
+      "Recall (TPR)": 0.511,
+      "TNR": 0.8821,
+      "F1": 0.3988,
+      "Balanced acc.": 0.6966,
+      "Threshold": 0.7182,
+      "TP": 2332.0,
+      "FP": 4799.0,
+      "FN": 2232.0,
+      "TN": 35921.0,
+      "Top-10% capture": 0.3723
+    },
+    "XGBoost": {
+      "PR-AUC": 0.3404,
+      "ROC-AUC": 0.8313,
+      "Precision": 0.3067,
+      "Recall (TPR)": 0.5745,
+      "TNR": 0.8544,
+      "F1": 0.3999,
+      "Balanced acc.": 0.7145,
+      "Threshold": 0.7426,
+      "TP": 2622.0,
+      "FP": 5928.0,
+      "FN": 1942.0,
+      "TN": 34792.0,
+      "Top-10% capture": 0.3729
+    }
+  },
+  "best": "XGBoost",
+  "cleaning_log": {
+    "rows_in": 325538,
+    "duplicates_removed": 0,
+    "no_outcome_removed": 3893,
+    "negative_send_lag_fixed": 0,
+    "send_lag_capped": 891,
+    "missing_sub_issue": 84747,
+    "missing_state": 2517,
+    "rows_out": 321645
+  },
+  "split": {
+    "train": {
+      "rows": 231906.0,
+      "relief rate": 0.0642
+    },
+    "validation": {
+      "rows": 44455.0,
+      "relief rate": 0.0861
+    },
+    "test": {
+      "rows": 45284.0,
+      "relief rate": 0.1008
+    }
+  }
+}
