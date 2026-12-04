@@ -661,6 +661,8 @@ p("Ethically, the model must remain a **decision-support** tool: a low score mus
 # =================================================================== references
 doc.add_heading("References", 1)
 refs = [
+    "Anthropic (2026) *Claude Opus 5.5* [Large language model, used through Claude Code]. Available at: "
+    "https://www.anthropic.com/claude (Accessed: 4 December 2026).",
     "Barocas, S., Hardt, M. and Narayanan, A. (2023) *Fairness and Machine Learning: Limitations and Opportunities*. "
     "Cambridge, MA: MIT Press.",
     "Bergstra, J. and Bengio, Y. (2012) 'Random search for hyper-parameter optimization', *Journal of Machine Learning "
@@ -721,6 +723,33 @@ p("The Streamlit application has five pages: a Data Explorer (filters, distribut
   "Preprocessing (cleaning log, join, interactive grouping and scaling demonstrations, split), Model Training "
   "(interactive training with user-chosen algorithms and hyper-parameters), Evaluation (metrics dashboard, threshold "
   "slider with live confusion matrix, ROC/PR/gains curves) and Predict (single-complaint and batch CSV scoring).")
+
+# =================================================================== AI declaration
+doc.add_heading("Appendix B. Declaration of the use of generative AI", 1)
+p("In the interest of academic transparency, I declare that a generative AI assistant, Claude Opus 5.5 by Anthropic "
+  "(Anthropic, 2026), used through the Claude Code tool, was used substantially in producing this coursework. The "
+  "table below states what it was used for.")
+table(pd.DataFrame({
+    "Part of the coursework": [
+        "Dataset search and forum reservation",
+        "Data download and cleaning code (scripts/, src/)",
+        "Jupyter Notebook (analysis, models, evaluation)",
+        "Streamlit application and deployment",
+        "Git repository, README, requirements, Dockerfile",
+        "Text of this report",
+    ],
+    "Use of AI": [
+        "AI proposed candidate datasets; the student chose the dataset and approved the forum post",
+        "Written by the AI",
+        "Generated and executed by the AI",
+        "Written by the AI; deployed with the student signing in to the accounts",
+        "Written by the AI",
+        "Drafted by the AI; figures checked against the notebook output",
+    ],
+}), "Table B1. Use of generative AI in this coursework", widths=[6, 10], index=False)
+p("All numerical results in this report come from actually running the code on the data; they were not produced "
+  "by the language model. The student directed the work, made the decisions recorded above and takes "
+  "responsibility for the submission, and is prepared to explain every part of it in the viva voce.")
 
 doc.core_properties.author = STUDENT_ID
 doc.core_properties.title = "MLDA CW1 – Predicting Monetary Relief in CFPB Complaints"
